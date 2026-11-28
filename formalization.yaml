@@ -31,6 +31,20 @@ classification:
   msc2020: ["11A15", "11R29", "11L05", "68V20"]
 
 sources:
+  - title: "The mean e-th power residue modulo any n, formalized in Lean"
+    authors:
+      - "Joseph S. Farland"
+    type: "article"
+    location: "Preprint, Zenodo, 2026, all versions https://doi.org/10.5281/zenodo.24617087 (v1.0: https://doi.org/10.5281/zenodo.24617088)"
+    relationship: "formalizes"
+    note: >-
+      The companion note of this formalization, by the same author. Table 2 in Section 6 lists the statement
+      of the note that each theorem of Challenge.lean formalizes: Theorem 1.1 (divisor form and odd e),
+      Lemma 3.1(A), Lemma 4.1 and Theorem 1.2 (closed form). The formal statement of Theorem 1.2 sums over
+      choices of local characters at the primes of n; the identification with primitive characters of
+      conductor f is standard and not formalized.
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
   - title: "MeanResidue: a Lean 4 formalization of mean quadratic residues, floor sums of square roots, and the conjectures of Chamberland and Dilcher"
     authors:
       - "Joseph S. Farland"

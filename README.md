@@ -8,8 +8,12 @@ Bernoulli numbers of characters is classical. We found no statement in the liter
 composite `n`, but we make no claim that none exists.
 
 **Software:** Zenodo, all versions [doi:10.5281/zenodo.24616951](https://doi.org/10.5281/zenodo.24616951)
-(v1.0.0: [doi:10.5281/zenodo.24616952](https://doi.org/10.5281/zenodo.24616952)). The companion note is still to
-be added.
+(v1.0.0: [doi:10.5281/zenodo.24616952](https://doi.org/10.5281/zenodo.24616952)).
+
+**Companion note:** J. S. Farland, *The mean e-th power residue modulo any n, formalized in Lean*, preprint, Zenodo,
+2026, all versions [doi:10.5281/zenodo.24617087](https://doi.org/10.5281/zenodo.24617087) (v1.0:
+[doi:10.5281/zenodo.24617088](https://doi.org/10.5281/zenodo.24617088)). Table 2 in Section 6 of the note lists the
+statement of the note that each theorem of `Challenge.lean` formalizes.
 
 ## Definitions
 
