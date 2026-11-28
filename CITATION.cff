@@ -5,8 +5,8 @@ authors:
   - family-names: Farland
     given-names: Joseph S.
     orcid: "https://orcid.org/0009-0007-6809-804X"
-version: v1.0.0
-date-released: 2026-11-27
+version: v1.0.1
+date-released: 2026-11-28
 doi: 10.5281/zenodo.24616951
 license: Apache-2.0
 repository-code: "https://github.com/jkfarland-bot/MeanPowerResidue"
