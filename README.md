@@ -7,8 +7,9 @@ Proposition A.2 of Skoruppa and Zagier (Invent. Math. 94 (1988)). For prime modu
 Bernoulli numbers of characters is classical. We found no statement in the literature for `e ≥ 3` and
 composite `n`, but we make no claim that none exists.
 
-**Status:** draft release v1.0.0, 27 November 2026. The companion note and the Zenodo DOIs are still to be
-added.
+**Software:** Zenodo, all versions [doi:10.5281/zenodo.24616951](https://doi.org/10.5281/zenodo.24616951)
+(v1.0.0: [doi:10.5281/zenodo.24616952](https://doi.org/10.5281/zenodo.24616952)). The companion note is still to
+be added.
 
 ## Definitions
 
@@ -72,6 +73,12 @@ CRT theory of characters is needed. That they correspond is standard.
   - `q4formula.py`: the quartic closed form in exact arithmetic for every `n ≤ 6000`;
   - `qeformula.py`: `e = 2, 3, 4, 5, 6, 8, 12` for `n ≤ 1200`.
   - Outputs are in `*_out.txt`.
+
+## AI assistance
+
+The formula, its proof and the Lean code were developed with Claude (Anthropic) under the author's direction. All
+proofs are machine-checked (Lean kernel; Comparator with the Lean, NanoDa and con-ron kernels). No external human
+review.
 
 ## Author
 
