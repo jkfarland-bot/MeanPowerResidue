@@ -69,6 +69,9 @@ CRT theory of characters is needed. That they correspond is standard.
 
 ## Verification
 
+- Version 1.0.1 is listed in the Palomar registry,
+  [entry PALOMAR-2026-11-28-000022](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000022&version=1).
+
 - `lake build` builds everything with no `sorry`.
 - The main theorems depend only on `propext`, `Classical.choice` and `Quot.sound`.
 - `lake comparator` (Lean, NanoDa and con-ron kernels) accepts `Solution` against `Challenge`:
