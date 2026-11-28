@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "MeanPowerResidue: the mean e-th power residue modulo any n"
+  description: >-
+    For e, n >= 1 let S_e(n) be the mean of the least residues of the e-th powers modulo n,
+    s_e(n) = #{k < n : n | k^e} and defect_e(n) = (n - s_e(n))/2 - S_e(n). The development proves, for
+    every e and every n >= 1, the divisor form defect_e(n) = sum_{d | n} G_e(d), where G_e(d) is a sawtooth
+    sum of the Moebius-inverted counts of e-th roots modulo d. For odd e it gives G_e = 0, so that
+    S_e(n) = (n - s_e(n))/2. For every e >= 1 and n >= 1 it gives the closed form
+    G_e(n) = - sum_tau [psi_tau odd] B_1(psi_tau) prod_{p | n} W_p(tau), a sum over choices of
+    local Dirichlet characters chi_p modulo prime powers p^c dividing n, with explicit local weights
+    built from psi_tau(p). Only the odd primitive characters with psi^e = 1 contribute. The proof is
+    elementary:
+    - root counts modulo prime powers (dilation, vanishing, small levels);
+    - character orthogonality for the unit counts;
+    - changeLevel for the primitive part;
+    - the inflation, dilation and parity properties of the sawtooth functional.
+    For e = 2 the result is the formula of the MeanResidue release, which is Proposition A.2 (a = 1) of
+    Skoruppa and Zagier. For prime moduli the evaluation is classical. No statement for e >= 3 and
+    composite n was found in the literature. Nothing is quoted.
+  authors:
+    - "Joseph S. Farland"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Joseph S. Farland"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A15", "11R29", "11L05", "68V20"]
+
+sources:
+  - title: "MeanResidue: a Lean 4 formalization of mean quadratic residues, floor sums of square roots, and the conjectures of Chamberland and Dilcher"
+    authors:
+      - "Joseph S. Farland"
+    type: "software"
+    location: "Zenodo, 2026, all versions https://doi.org/10.5281/zenodo.24507181"
+    relationship: "background"
+    note: "The case e = 2 (divisor form and conductor recursion), whose method this release extends to every exponent."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "Jacobi forms and a certain space of modular forms"
+    authors:
+      - "N.-P. Skoruppa"
+      - "D. Zagier"
+    type: "article"
+    location: "Invent. Math. 94 (1988), 113-146"
+    relationship: "background"
+    note: "Proposition A.2 with a = 1 is the case e = 2 (quadratic residues, every modulus)."
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "The class number of Q(sqrt(-p)) and digits of 1/p"
+    authors:
+      - "M. R. Murty"
+      - "R. Thangadurai"
+    type: "article"
+    location: "Proc. Amer. Math. Soc. 139 (2011), 1277-1289"
+    relationship: "background"
+    note: "Prime moduli: sums of residues in cosets of subgroups through Bernoulli numbers of characters."
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "OEIS A048157: a(n) = Sum_{k=1..n} (k^4 mod n)"
+    authors:
+      - "OEIS contributors"
+    type: "other"
+    location: "https://oeis.org/A048157"
+    relationship: "background"
+    note: "The case e = 4 of n S_e(n); data only."
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "n/a"
+
+status:
+  scope: >-
+    Formalized, for every exponent e and every n >= 1: the divisor form of the defect (Theorem A), the
+    vanishing for odd e, the dilation of root counts modulo prime powers, the character-sum formula for
+    the number of e-th roots of a unit, and the closed form of G_e(n) through Dirichlet characters,
+    Bernoulli numbers and explicit local weights (Theorem B, e >= 1). Not formalized: the identification of
+    the families of local characters with the primitive characters of conductor f_tau (standard), and
+    the identification of B_1 for quadratic characters with class numbers (Dirichlet's formula). Neither
+    is used.
