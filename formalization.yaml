@@ -93,3 +93,82 @@ status:
     the families of local characters with the primitive characters of conductor f_tau (standard), and
     the identification of B_1 for quadratic characters with class numbers (Dirichlet's formula). Neither
     is used.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models:
+        - "Claude (Anthropic)"
+      framework: "Claude.ai with code execution"
+      tool_setup: >-
+        AI-assisted: the formula, its proof and the Lean code were developed by Claude under the author's
+        direction, compiled locally with lake, and checked with lake comparator (Lean, NanoDa and con-ron
+        kernels).
+      cost:
+        wall_time: "about three hours (formula and proof), about three hours (formalization)"
+        spend_usd: "subscription-based"
+        hardware: "API-only plus local machine"
+      prompting_notes: >-
+        The model was asked to find the quartic analogue of the MeanResidue formula, including the prime-square
+        and 2-adic corrections, and then to formalize the result for every exponent e, without sorry or
+        native_decide.
+  spend_usd: "subscription-based"
+  notes: "The author chose the problem and the scope (every exponent e, nothing quoted)."
+
+fidelity:
+  divergences: >-
+    The note states Theorem 1.2 as a sum over odd primitive characters psi with psi^e = 1 and conductor
+    f | n, with weights (pz - 1) p^((e-1)j + r - 2) z^(r-1) at primes p not dividing f. G_closed_form sums
+    instead over choices tau of a level c <= v_p(n) and a Dirichlet character modulo p^c at each prime
+    p | n, with the raw local weights p^(k-j-1) z^k - p^(k-j-2) z^(k-1) at level 0 and
+    p^((e-1)(k-c)/e) z^(k-c) at level c >= 1 when the character is primitive with chi^e = 1 and e | k - c,
+    and weight 0 otherwise. Under chi_p^e = 1 for all p these weights equal the note's, and families of
+    primitive local characters correspond to primitive characters of conductor f (standard, not
+    formalized). B1 is the finite sum (1/f) sum_{a<f} a psi(a). Theorem 1.2 assumes e >= 1; Theorem A
+    holds for every e, and n >= 1 throughout.
+
+review:
+  status: self-assessed
+  reviewers:
+    - "Joseph S. Farland"
+  notes: >-
+    The definitions in Challenge.lean are copied verbatim from the development and compared by Comparator,
+    bodies included (comparator.json lists no definition holes). Table 2 in Section 6 of the note lists the
+    statement of the note that each theorem of Challenge.lean formalizes. The scripts in numerics/ check
+    the closed form numerically (exactly for e = 4, n <= 6000); they are not part of the formal
+    verification. No external referee has reviewed the note or the formalization.
+
+alignment:
+  namespace: "MeanPowerResidue"
+  statements:
+    - source: "Theorem 1.1, divisor form: D_e(n) = sum_{d | n} G_e(d)"
+      lean: "MeanPowerResidue.defect_eq_sum_G"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 1.1, Moebius form: G_e(n) = sum_{d | n} mu(n/d) D_e(d)"
+      lean: "MeanPowerResidue.moebius_defect"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 1.1, odd e: G_e = 0"
+      lean: "MeanPowerResidue.G_of_odd"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 1.1, odd e: S_e(n) = (n - s_e(n))/2"
+      lean: "MeanPowerResidue.S_of_odd"
+      module: "Challenge"
+      status: "proved"
+    - source: "Lemma 3.1(A): c_{e,p^(m+e)}(p^e b) = p^(e-1) c_{e,p^m}(b)"
+      lean: "MeanPowerResidue.cnt_dilate"
+      module: "Challenge"
+      status: "proved"
+    - source: "Lemma 4.1: the number of e-th roots of a unit is the sum of chi(u) over chi^e = 1"
+      lean: "MeanPowerResidue.card_roots_eq_sum_char"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 1.2 (closed form), as a sum over choices of local characters (see fidelity)"
+      lean: "MeanPowerResidue.G_closed_form"
+      module: "Challenge"
+      status: "proved"
